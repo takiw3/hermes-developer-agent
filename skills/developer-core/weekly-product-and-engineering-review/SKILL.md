@@ -1,7 +1,7 @@
 ---
 name: weekly-product-and-engineering-review
 description: Use when the owner manually asks for a review of active builds, defects, technical debt, product signals, blocked decisions, and release readiness. Never schedules or runs itself.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -25,7 +25,7 @@ attention.
 ## When to use
 
 - The owner asks for a review of where things stand.
-- Before a planning conversation with the Executive.
+- Before a planning conversation with Jarvis.
 
 ## When not to use
 
@@ -50,7 +50,7 @@ attention.
    finding.
 4. **Collect product signals** from Support handoffs and owner observations:
    what confuses people, what they ask for, what they work around.
-5. **List blocked decisions** — anything waiting on the owner, the Executive,
+5. **List blocked decisions** — anything waiting on the owner, Jarvis,
    or Marketing — with what is stalled behind each and for how long.
 6. **Assess release readiness** for anything close.
 7. **Check what has aged**: dependencies with known issues, integrations
@@ -151,5 +151,5 @@ recommendations:
     confidence: high
     decision_needed: whether to spend that half day now or after you have used v1
 actions_taken: none
-add_to_kanban: Want me to put the integration suite on Kanban for the Executive?
+add_to_kanban: Want me to put the integration suite on Kanban for Jarvis?
 ```

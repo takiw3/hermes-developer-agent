@@ -33,7 +33,8 @@ profile is used to build.
 ## What this distribution enforces technically
 
 `config.yaml` sets `approvals.deny`, a list of fnmatch globs verified against
-Hermes 0.20.6 to block matching terminal commands **before** the `--yolo`,
+every supported release (0.20.0-0.20.6) to block matching terminal commands
+**before** the `--yolo`,
 `/yolo`, and `approvals.mode=off` bypass. This is what makes the profile
 read-only against GitHub and non-deploying.
 

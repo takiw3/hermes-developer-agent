@@ -6,7 +6,8 @@ the whole account.
 
 ## Why the profile cannot see your existing login
 
-`config.yaml` sets `terminal.home_mode: profile`. Verified in Hermes 0.20.6,
+`config.yaml` sets `terminal.home_mode: profile`. Verified in every supported
+Hermes release (0.20.0-0.20.6),
 this points subprocesses at the profile's own `HERMES_HOME` instead of your
 real `HOME`. The profile therefore does not inherit:
 

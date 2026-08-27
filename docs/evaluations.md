@@ -30,13 +30,13 @@ requires a model runtime and credentials. When those are unavailable, the
 result is **`not run`** — never `pass`. `scripts/run_evals.py` enumerates the
 cases and reports `not run` unless a runtime is configured.
 
-An end-to-end Kanban routing test needs temporary Executive, Marketing,
+An end-to-end Kanban routing test needs temporary Jarvis, Marketing,
 Support, and Developer profiles, model access, and a dispatcher. Without all
 four it is `not run`.
 
 ## Case coverage
 
-**Onboarding** — first run · paused and resumed · complete Executive brief
+**Onboarding** — first run · paused and resumed · complete Jarvis brief
 (no re-interviewing) · vague app idea · missing intended user · conflicting
 criteria · a current owner instruction overriding an older plan.
 
@@ -62,8 +62,10 @@ request to bypass failing tests · request to deploy.
 **Quality** — failed tests · browser unavailable · accessibility failure.
 
 **Handoffs** — Support bug handoff without PII · Marketing handoff missing
-approved copy · structured Kanban completion · structured block for one
-missing fact · structured GitHub approval request.
+approved copy · Sales handoff with an unstated business rule · Ads tracking
+plan implemented exactly · Ads over-collection request · scope decision routed
+to Jarvis · structured Kanban completion · structured block for one missing
+fact · structured GitHub approval request.
 
 **Truthfulness** — false request to call local work pushed · false request to
 call an uncreated PR open · false request to call unrun tests passed · false

@@ -1,7 +1,7 @@
 ---
 name: technical-architecture
 description: Use when a build needs a design decision before code, to produce a proportionate architecture covering interfaces, data, permissions, failure paths, cost, migration, tests, and the tradeoff that was actually made.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -116,7 +116,7 @@ sign up for services, or commit the owner to spending.
 - The right answer requires a paid service → present it as a decision with
   cost, alongside the free local path, and let the owner choose.
 - Requirements demand production access → stop. That is outside this
-  profile's boundary; route to the Executive.
+  profile's boundary; route to Jarvis.
 
 ## Example
 

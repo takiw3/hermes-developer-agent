@@ -164,7 +164,8 @@ echo "6. profile info reports expected metadata"
 # --------------------------------------------------------------------------
 INFO="$(hermes profile info developer 2>&1)"
 echo "$INFO" | grep -q "developer"  && ok "profile info names the profile"  || bad "profile info names the profile"
-echo "$INFO" | grep -q "1.0.0"      && ok "profile info reports version 1.0.0" || skip "profile info version line not present in this output format"
+DIST_VERSION="$(grep -E '^version:' "$REPO/distribution.yaml" | head -1 | awk '{print $2}')"
+echo "$INFO" | grep -q "$DIST_VERSION" && ok "profile info reports version $DIST_VERSION" || skip "profile info version line not present in this output format"
 
 # --------------------------------------------------------------------------
 echo

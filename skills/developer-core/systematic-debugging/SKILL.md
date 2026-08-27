@@ -1,7 +1,7 @@
 ---
 name: systematic-debugging
 description: Use when a defect's cause is unknown, to reproduce it reliably, separate symptom from cause, capture evidence, test competing explanations, and stop at diagnosis unless the task asked for a fix.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -102,7 +102,7 @@ recommended_fix: <if not implemented>
   not confirm.
 - Only reproducible in production → stop. This profile has no production
   access. Report what would need to be captured, and hand it to the
-  Executive.
+  Jarvis.
 - Cause is in a third-party dependency → report the version, the specific
   behaviour, and the upstream reference; do not patch a dependency in place.
 - Multiple independent defects → separate them and report each; do not merge

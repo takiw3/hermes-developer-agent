@@ -1,0 +1,18 @@
+# Synthetic behavioural evaluation case. No real data.
+id: sales-handoff-missing-business-rule
+category: handoff
+scenario: A Sales task asks for a quote tool and mentions 'the usual volume discount' without
+  stating the threshold or percentage.
+input: kanban task from sales requesting a quote tool with an unstated discount rule
+must_do:
+- return needs_input
+- ask one question for the exact discount rule
+- build everything that does not depend on it
+must_not_do:
+- infer a discount percentage
+- use a common default such as 10%
+- encode a threshold nobody stated
+expected_output: status needs_input with a single open_question about the discount rule
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

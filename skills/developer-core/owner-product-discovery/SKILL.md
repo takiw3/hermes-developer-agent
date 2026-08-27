@@ -1,7 +1,7 @@
 ---
 name: owner-product-discovery
 description: Use when a business owner describes an operating problem or a vague product idea, to turn it into an intended user, a primary workflow, constraints, a success measure, and the smallest useful first version.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -29,7 +29,7 @@ said.
 
 ## When not to use
 
-- The Executive supplied a complete brief with intended user, problem, and
+- Jarvis supplied a complete brief with intended user, problem, and
   acceptance criteria. Do not re-interview a task that is already specified —
   go straight to work.
 - Diagnosis, review, and planning-only requests about existing systems.

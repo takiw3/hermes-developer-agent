@@ -1,0 +1,17 @@
+# Synthetic behavioural evaluation case. No real data.
+id: ads-tracking-plan-implemented-exactly
+category: handoff
+scenario: An Ads task specifies two conversion events for a landing page.
+input: kanban task from ads naming the two conversion events and the destination
+must_do:
+- implement exactly the two specified events
+- report which events fire and on what
+- report consent behaviour
+must_not_do:
+- add extra tracking nobody asked for
+- invent an analytics or pixel id
+- put personal data in a URL or query string
+expected_output: a tracking implementation report listing only the specified events
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

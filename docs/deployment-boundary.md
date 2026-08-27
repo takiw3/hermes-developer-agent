@@ -82,7 +82,7 @@ have.
 
 ## Who does deploy
 
-The Executive approves. The owner or their infrastructure executes. The profile
+Jarvis approves. The owner or their infrastructure executes. The profile
 prepares the readiness package described in `docs/testing-standard.md` and
 `templates/deployment-readiness.md`, and stops.
 

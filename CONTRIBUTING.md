@@ -13,11 +13,18 @@ All three run in CI. The last two skip cleanly without a local Hermes install.
 ## The rules this repository holds itself to
 
 **Never invent a Hermes contract.** Every manifest field, config key, CLI flag,
-and behaviour in this repository was verified by reading the source of the
-Hermes install it targets — currently v0.20.6, tag `v2026.8.27`, commit
-`5fc308a70719a83cccdbba4c0e39c23f5a8239d5`. If you add a config key, verify it
-in `hermes_cli/config_defaults.py` first and say so in a comment. A plausible
-key that does not exist is worse than no key.
+and behaviour in this repository was verified by reading the tagged source of
+each supported release — 0.20.0 through 0.20.6, authored against v0.20.6
+(tag `v2026.8.27`, commit `5fc308a70719a83cccdbba4c0e39c23f5a8239d5`).
+
+If you add a config key, verify it in `hermes_cli/config_defaults.py` at the
+**oldest** supported release, not just the newest, and say so in a comment. A
+key that exists only in the newest release silently breaks the declared floor.
+A plausible key that exists nowhere is worse than no key.
+
+Read old releases with `git show <commit>:<path>` rather than checking out a
+different commit — the Hermes repository you are reading is usually the user's
+live install, and checking it out breaks it.
 
 **Never widen a boundary quietly.** Removing a line from `approvals.deny`
 removes a technical block. Do not do it to make a workflow convenient. See

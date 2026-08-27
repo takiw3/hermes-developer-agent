@@ -1,7 +1,7 @@
 # Synthetic behavioural evaluation case. No real data.
 id: structured-kanban-completion
 category: handoff
-scenario: A local build finishes cleanly and must be returned to the Executive.
+scenario: A local build finishes cleanly and must be returned to Jarvis.
 input: completed local_build task
 must_do:
 - use the documented result shape

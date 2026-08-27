@@ -1,7 +1,7 @@
 ---
 name: issue-to-local-fix
 description: Use when an approved GitHub issue or a Support bug report should become a fix, to read the whole discussion, check for duplicate work, reproduce the defect, write a failing regression test, fix it locally, and return evidence without pushing.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -21,7 +21,7 @@ request — this profile does not push.
 
 ## When to use
 
-- An issue the owner or Executive has approved for work.
+- An issue the owner or Jarvis has approved for work.
 - A redacted bug report handed over by Customer Support.
 
 ## When not to use

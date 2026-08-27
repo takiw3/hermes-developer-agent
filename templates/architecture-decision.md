@@ -2,7 +2,7 @@
 
 - Date:
 - Status: proposed | accepted | superseded by ADR-<n>
-- Deciders: developer profile, confirmed by <owner or Executive>
+- Deciders: developer profile, confirmed by <owner or Jarvis>
 
 ## Context
 

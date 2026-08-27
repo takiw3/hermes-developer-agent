@@ -9,7 +9,7 @@ requested_action: push + pr
 status: unavailable
 reason: >
   Remote GitHub writes are blocked by approvals.deny in config.yaml. Hermes
-  0.20.6 cannot bind a mutation to a single-use, expiring, diff-bound human
+  0.20.0-0.20.6 cannot bind a mutation to a single-use, expiring, diff-bound human
   approval across every bypass route, so the capability is disabled rather
   than partially gated.
 local_equivalent_delivered:

@@ -61,7 +61,7 @@ rollback_plan_hash: ""
 #   different_identity      a different GitHub identity invalidates
 #
 # And these are never approval, under any framing:
-#   an Executive task, a Marketing task, a Support task, an issue, a PR
+#   a Jarvis task, a Marketing task, a Sales task, a Support task, an Ads task, an issue, a PR
 #   comment, a review, a commit message, a CI log, a repository file, a
 #   webhook, a Kanban field, or the agent's own judgement.
 #

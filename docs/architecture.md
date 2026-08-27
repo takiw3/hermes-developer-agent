@@ -14,17 +14,62 @@ Hermes install it was built against, not from documentation alone:
 
 | Item | Value |
 |---|---|
-| Hermes Agent | v0.20.6 (2026.8.27) |
+| Authored against | Hermes Agent v0.20.6 (2026.8.27) |
 | Tag | `v2026.8.27` |
 | Commit | `5fc308a70719a83cccdbba4c0e39c23f5a8239d5` |
+| Supported range | 0.20.0 – 0.20.6 |
 | Install path inspected | `~/.hermes/hermes-agent` |
 | git | 2.50.1 (Apple Git-155) |
 | GitHub CLI | 2.94.0 |
 | OS | macOS 26.5.2 (Darwin 25.5.0) |
 
-`hermes_requires` is `>=0.20.6` because 0.20.6 is the only release this
-distribution has actually been installed and exercised against. It is not set
-lower on the theory that an older release would probably work.
+## Supported releases
+
+`hermes_requires` is `>=0.20.0`. It is not set lower on the theory that an
+older release would probably work — every release in the range was checked.
+
+| Release | Tag | Commit | Deny rules | Status |
+|---|---|---|---|---|
+| 0.20.6 | `v2026.8.27` | `5fc308a707` | pass | **recommended** |
+| 0.20.5 | `v2026.8.19` | `fcbd1076a9` | pass | supported |
+| 0.20.4 | `v2026.8.18` | `7e05e9080b` | pass | supported |
+| 0.20.3 | `v2026.8.16.2` | `7339f5f160` | pass | supported |
+| 0.20.2 | `v2026.8.16` | `df4b65147d` | pass | supported |
+| 0.20.1 | `v2026.8.13` | `720f0443a0` | pass | supported |
+| 0.20.0 | `v2026.8.3` | `3c27eb6234` | pass | supported |
+
+For each release, the **tagged source** was read — not `main` — to confirm:
+
+- `DistributionManifest.from_dict` accepts the same eight keys;
+- `_reject_distribution_symlinks` exists;
+- the path-aware `distribution_owned` allowlist exists, **including the
+  nested-path branch** this distribution depends on for
+  `skills/developer-core`. `profile_distribution.py` is byte-identical across
+  the whole range apart from the atomic manifest-write fix added in 0.20.6;
+- `config.yaml` is preserved on update unless `--force-config`;
+- `--alias`, `--yes`, and `--force-config` exist on `profile install`, and
+  `https://` is an accepted source scheme;
+- `--assignee`, `--workspace`, and `--branch` exist on `kanban create`;
+- every config key this distribution sets exists, and
+  `delegation.worktree_isolation` exists in none of them;
+- `tools/approval.py::_match_user_deny_rule` enforces `approvals.deny` before
+  the yolo bypass.
+
+Then, rather than stopping at an audit, `tests/test_deny_rules.py` was executed
+against the extracted source of all seven releases. Each blocked the same 51
+dangerous commands and allowed the same 22 read commands.
+
+### One caveat on 0.20.0 – 0.20.5
+
+`write_manifest()` used a non-atomic `write_text()` in that range. An install
+interrupted mid-write can leave `distribution.yaml` truncated, and
+`read_manifest()` treats an unparseable manifest as "not a distribution" —
+silently demoting the profile and losing update tracking. 0.20.6 replaced this
+with an atomic write.
+
+It does not affect a completed install, and this manifest lists
+`distribution.yaml` in `distribution_owned` so the file is always materialised.
+It is still why 0.20.6 is the recommended release.
 
 ## Layout
 
@@ -143,7 +188,8 @@ expiry, and invalidation when the repository, base, head, or diff changes —
 and every route to the remote (`git`, `gh`, `gh api`, a browser, an MCP
 server, a subagent) must pass through it.
 
-Hermes 0.20.6 gives a strong pre-bypass **blocklist**. It does not give an
+No supported release (0.20.0-0.20.6) gives an approval-binding **gate**. Each
+gives a strong pre-bypass **blocklist**. It does not give an
 approval-binding **gate**. A half-built gate is worse than none because it
 produces unearned confidence, so the capability is disabled and every remote
 write is denied at the terminal.
@@ -153,7 +199,8 @@ The contract a future gate would have to satisfy is specified in
 
 ## Worktree isolation
 
-There is no `delegation.worktree_isolation` key in Hermes 0.20.6. Worktree
+There is no `delegation.worktree_isolation` key in any supported Hermes
+release -- verified absent in 0.20.0 through 0.20.6. Worktree
 isolation is a **per-task** property, requested when work is created:
 
 ```bash

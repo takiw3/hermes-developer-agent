@@ -1,6 +1,6 @@
 # Incoming Kanban task for the developer profile.
 #
-# Created by the Executive, Marketing, or Customer Support, or by the owner:
+# Created by Jarvis, Marketing, Sales, Support, or Ads, or by the owner:
 #   hermes kanban create "<development task>" --assignee developer
 #
 # For work that needs an isolated checkout, request the worktree at creation:
@@ -13,7 +13,7 @@
 # of a decision, never the decision itself.
 
 task_id: ""
-requesting_profile: ""     # executive | marketing | customer-support | owner
+requesting_profile: ""     # jarvis | marketing | sales | customer-support | ads | owner
 
 business_objective: ""
 intended_user: ""          # a specific role, not "users"

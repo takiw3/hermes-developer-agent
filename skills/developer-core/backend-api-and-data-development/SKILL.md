@@ -1,7 +1,7 @@
 ---
 name: backend-api-and-data-development
 description: Use to build backend endpoints, services, and data layers with explicit request and response contracts, authentication, authorization, validation, error contracts, migrations, rollback, and tests.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -109,7 +109,7 @@ production_migration_run: no
 
 Local and synthetic only. This profile never runs a production migration,
 connects to a production database, reads production data, or holds production
-credentials. If a task requires one of those, it goes to the Executive as a
+credentials. If a task requires one of those, it goes to Jarvis as a
 separate, owner-directed operation.
 
 ## Blocked and failure behaviour

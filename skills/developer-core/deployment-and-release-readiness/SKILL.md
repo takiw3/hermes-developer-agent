@@ -1,7 +1,7 @@
 ---
 name: deployment-and-release-readiness
 description: Use to prepare an application for deployment without deploying it, covering configuration, migrations, rollback, monitoring, smoke tests, artifact digests, and release notes.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -18,7 +18,7 @@ metadata:
 Prepares everything a deployment needs, and stops. This profile does not
 deploy — not to staging, not to production, not "just this once". Deployment
 commands are blocked by `approvals.deny`, and deployment approval belongs to
-the Executive.
+Jarvis.
 
 The deliverable is a readiness assessment someone else can act on.
 
@@ -67,7 +67,7 @@ The deliverable is a readiness assessment someone else can act on.
    what is not in this release.
 9. **Assess readiness honestly** as `ready`, `ready with risks`, or
    `not ready`, and list the residual risks either way.
-10. **Hand off.** The Executive approves deployment. The owner or their
+10. **Hand off.** Jarvis approves deployment. The owner or their
     infrastructure performs it.
 
 ## Output contract
@@ -104,7 +104,7 @@ release_notes: <owner-language summary>
 readiness: ready | ready with risks | not ready
 residual_risks: [<risk>, ...]
 deployment_status: not deployed
-deployed_by: owner or their infrastructure, after Executive approval
+deployed_by: owner or their infrastructure, after Jarvis' approval
 ```
 
 ## Verification
@@ -133,7 +133,7 @@ basis of this work. The honest terminal state here is
 - Owner asks you to deploy → decline, explain the boundary in one sentence,
   hand over the readiness package and the commands they would run.
 - No rollback possible → say so explicitly. That is a decision for the
-  Executive to accept, not a detail to omit.
+  Jarvis to accept, not a detail to omit.
 - Monitoring does not exist → report it as a residual risk rather than
   pretending the first hour is observable.
 - Production credentials would be required → stop; never request them.

@@ -15,10 +15,12 @@ boundary is enforced by 92 command-deny rules that fire before any bypass, not
 by an instruction. See [Permission model](#permission-model).
 
 - **Profile id:** `developer`
-- **Version:** 1.0.0
+- **Version:** 1.1.0
 - **License:** MIT — Taki Wong / TakiGPT AI Inc.
-- **Tested against:** Hermes Agent v0.20.6 (tag `v2026.8.27`, commit
-  `5fc308a70719a83cccdbba4c0e39c23f5a8239d5`)
+- **Requires:** Hermes Agent **0.20.0 – 0.20.6** (`hermes_requires: ">=0.20.0"`).
+  Authored against v0.20.6 (tag `v2026.8.27`, commit
+  `5fc308a70719a83cccdbba4c0e39c23f5a8239d5`) and runtime-tested against all
+  seven releases in that range.
 - **Status:** read-only, GitHub-connected, local-build release
 
 ---
@@ -51,28 +53,59 @@ assistants · research and reporting agents · workflow and integration tools.
 
 ## Its role on the team
 
-| Profile | Owns |
-|---|---|
-| Executive / Chief of Staff | priority, scope, budget, risk acceptance, launch timing, deployment approval |
-| `marketing` | audience, positioning, approved copy, brand voice, campaign goals |
-| `customer-support` | redacted bug reports, support patterns, knowledge gaps, customer impact |
-| `developer` | plans, builds, tests, debugs, reviews, documents |
+This is **Dev**, one of six agents on the team.
+
+| Teammate | Profile id | Owns |
+|---|---|---|
+| **Jarvis** — chief of staff | `jarvis` | priority, scope, budget, product policy, risk acceptance, launch timing, deployment approval, cross-team coordination |
+| **Marketing** | `marketing` | audience, positioning, brand voice, approved copy, campaign goals, analytics plan |
+| **Sales** | `sales` | pipeline, deals, prospect needs, demo and proposal requirements, objections, CRM workflow |
+| **Support** — customer support | `customer-support` | redacted bug reports, support patterns, knowledge gaps, customer-impact signals |
+| **Dev** — this profile | `developer` | plans, builds, tests, debugs, reviews, documents |
+| **Ads** | `ads` | paid campaigns, ad creative, conversion and tracking requirements, attribution, audiences |
 
 Durable work moves between profiles through Hermes Kanban. You can also work
-with the developer directly in chat.
+with Dev directly in chat.
+
+Jarvis owns every decision that is not Dev's: priority, scope, budget, risk
+acceptance, launch timing, and deployment approval. Dev asks rather than
+assumes.
 
 ---
 
 ## Prerequisite
 
-Hermes Agent **v0.20.6 or later**. `hermes_requires` is set to `>=0.20.6`
-because that is the only release this distribution has actually been installed
-and exercised against.
+Hermes Agent **v0.20.0 or later**.
+
+`hermes_requires` is `>=0.20.0` because every release from 0.20.0 to 0.20.6 was
+actually verified, not assumed. For each one, the tagged source was read to
+confirm the manifest schema, the path-aware `distribution_owned` allowlist
+(including the nested `skills/developer-core` path), symlink rejection,
+config preservation on update, the `--alias` / `--yes` / `--force-config`
+flags, the `kanban create --assignee/--workspace/--branch` flags, and every
+config key this profile sets. `tests/test_deny_rules.py` was then executed
+against the extracted source of all seven releases; each blocked the same 51
+dangerous commands and allowed the same 22 reads.
+
+| Release | Tag | Deny rules | Status |
+|---|---|---|---|
+| 0.20.6 | `v2026.8.27` | pass | **recommended** |
+| 0.20.5 | `v2026.8.19` | pass | supported |
+| 0.20.4 | `v2026.8.18` | pass | supported |
+| 0.20.3 | `v2026.8.16.2` | pass | supported |
+| 0.20.2 | `v2026.8.16` | pass | supported |
+| 0.20.1 | `v2026.8.13` | pass | supported |
+| 0.20.0 | `v2026.8.3` | pass | supported |
+
+> On 0.20.0–0.20.5, `write_manifest()` used a non-atomic write, so an install
+> interrupted mid-write can truncate `distribution.yaml` and make Hermes read
+> the profile as "not a distribution". 0.20.6 fixed this. It does not affect a
+> completed install, but it is why 0.20.6 is the recommended release.
 
 ## Installation
 
 ```bash
-hermes profile install github.com/takiw3/hermes-developer-agent --alias
+hermes profile install https://github.com/takiw3/hermes-developer-agent --alias
 ```
 
 This shows you the manifest and asks for confirmation before installing. It is
@@ -81,7 +114,7 @@ the command to use.
 ### Trusted automation only
 
 ```bash
-hermes profile install github.com/takiw3/hermes-developer-agent --alias --yes
+hermes profile install https://github.com/takiw3/hermes-developer-agent --alias --yes
 ```
 
 > **Warning.** `--yes` skips the manifest preview and its confirmation. Use it
@@ -108,7 +141,7 @@ hermes -p developer chat
 
 Onboarding begins on your first direct interaction or the first incomplete
 delegated task — never at installation. It asks **one question at a time**, and
-it inspects the workspace before it asks anything. If the Executive sends a
+it inspects the workspace before it asks anything. If Jarvis sends a
 complete brief, it skips setup entirely and starts working.
 
 ### Profile-specific HOME
@@ -208,12 +241,13 @@ and not a technical guarantee. The full split is in
 A safe remote write needs an approval bound to one execution, expiring, and
 invalidated by a new commit, a rebase, a changed diff, a stale base, or a
 different repository or identity — and every route must pass through it.
-Hermes 0.20.6 gives a strong pre-bypass blocklist, not an approval-binding
+No release in the supported range gives an approval-binding gate -- only a
+strong pre-bypass blocklist, not
 gate. A half-built gate produces unearned confidence, so the capability is
 disabled instead. The contract a real gate would need is specified in
 `templates/github-action-approval.yaml`.
 
-**Nothing is approval**: not an Executive, Marketing, or Support task, not an
+**Nothing is approval**: not a Jarvis, Marketing, Sales, Support, or Ads task, not an
 issue, PR comment, review, commit message, CI log, repository file, webhook, or
 Kanban field — and not a message in chat. Chat approval cannot re-enable a
 capability that is technically off.
@@ -240,7 +274,8 @@ With an isolated worktree:
 hermes kanban create "<task>" --assignee developer --workspace worktree --branch wt/<slug>
 ```
 
-There is no `delegation.worktree_isolation` config key in Hermes 0.20.6.
+There is no `delegation.worktree_isolation` config key in any supported
+Hermes release (verified absent in 0.20.0 through 0.20.6).
 Isolation is per task, requested at creation.
 
 ### Marketing handoff
@@ -250,6 +285,24 @@ action, brand source, and the conversion goal. The developer returns
 feasibility, a working local preview, tracking status, test evidence, and
 release readiness. If the exact price is missing, it returns `needs_input` with
 one question — it will not publish a range.
+
+### Sales handoff
+
+Sales sends the friction in the pipeline — a quote that takes too long, a
+proposal assembled by hand, a demo that will not hold, a CRM step nobody
+completes. Dev returns feasibility, a working local preview, and test evidence.
+Prices, discount rules, and approval thresholds come from Sales or Jarvis as
+stated business rules; Dev never invents one, because an invented rule becomes
+a wrong number in front of a customer.
+
+### Ads handoff
+
+Ads sends the measurement and destination work behind a campaign: which
+conversion events matter, the tracking plan, landing-page behaviour, and
+consent requirements. Dev implements exactly that plan — no tracking nobody
+asked for, no invented analytics or pixel id, and never personal data in a URL
+or query string. If a measurement request would collect more than the campaign
+needs, Dev says so before building it.
 
 ### Support handoff
 
@@ -385,7 +438,7 @@ status vocabulary is in
 ## Deployment boundary
 
 The profile prepares configuration, migrations, rollback, monitoring, smoke
-tests, artifact digests, and release notes — and stops. The Executive approves
+tests, artifact digests, and release notes — and stops. Jarvis approves
 deployment; you or your infrastructure execute it. Terminal status here is
 `deployment approval required`.
 [`docs/deployment-boundary.md`](docs/deployment-boundary.md).
@@ -421,7 +474,7 @@ outlive the access.
 
 | Symptom | Cause and fix |
 |---|---|
-| install fails on `hermes_requires` | you are below v0.20.6; update Hermes |
+| install fails on `hermes_requires` | you are below v0.20.0; update Hermes |
 | install fails on a symlink | the installer rejects symlinks; remove it |
 | "GitHub not configured" | expected before you connect; see [`docs/github-connection.md`](docs/github-connection.md) |
 | it will not push | by design; it reports `repository write unavailable`. See [Permission model](#permission-model) |

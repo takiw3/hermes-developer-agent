@@ -7,7 +7,7 @@
 - Date:
 
 > This profile does not deploy. This document is a readiness assessment for
-> the Executive to approve and the owner or their infrastructure to execute.
+> Jarvis to approve and the owner or their infrastructure to execute.
 > Terminal status here is `deployment approval required`.
 
 ## Completeness
@@ -63,4 +63,4 @@ this release.
 - Readiness: ready | ready with risks | not ready
 - Residual risks:
 - Deployment status: **not deployed**
-- Deployment performed by: owner or their infrastructure, after Executive approval
+- Deployment performed by: owner or their infrastructure, after Jarvis' approval

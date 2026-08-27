@@ -126,10 +126,13 @@ ALLOWED_KEYS = {
     "env_requires", "distribution_owned",
 }
 check("manifest name is developer", manifest.get("name") == "developer")
-check("manifest version is 1.0.0", manifest.get("version") == "1.0.0")
+check("manifest version is 1.1.0", manifest.get("version") == "1.1.0")
 check("manifest license is MIT", manifest.get("license") == "MIT")
 check("manifest author set", bool(manifest.get("author")))
 check("manifest hermes_requires set", bool(manifest.get("hermes_requires")))
+check("manifest hermes_requires is the tested floor",
+      manifest.get("hermes_requires") == ">=0.20.0",
+      str(manifest.get("hermes_requires")))
 unknown = set(manifest) - ALLOWED_KEYS
 check("no invented manifest keys", not unknown, str(unknown))
 check("installer-written keys not authored",
@@ -375,11 +378,16 @@ check("community link appears nowhere else", not other_hits, str(other_hits))
 # 13. README install commands are exact
 # --------------------------------------------------------------------------
 readme = (ROOT / "README.md").read_text()
-OWNER_REPO = "github.com/takiw3/hermes-developer-agent"
+# The https:// form is the documented one. `hermes profile install --help`
+# lists "https://..." as an accepted SOURCE, and the scheme is handled in
+# profile_distribution.py in every supported release (0.20.0-0.20.6).
+OWNER_REPO = "https://github.com/takiw3/hermes-developer-agent"
 check("README has the confirmation-enabled install command",
       f"hermes profile install {OWNER_REPO} --alias" in readme)
 check("README documents the automation command with a warning",
       f"hermes profile install {OWNER_REPO} --alias --yes" in readme)
+check("README install command carries the https:// scheme",
+      "hermes profile install github.com/" not in readme)
 check("README documents direct chat", "hermes -p developer chat" in readme)
 check("README documents kanban assignment",
       "hermes kanban create" in readme and "--assignee developer" in readme)

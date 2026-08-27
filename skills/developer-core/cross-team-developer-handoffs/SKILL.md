@@ -1,12 +1,12 @@
 ---
 name: cross-team-developer-handoffs
-description: Use when sending work to or receiving work from the Executive, Marketing, or Customer Support profiles, to create privacy-safe Kanban tasks and results that carry no private source, customer data, or credentials.
-version: 1.0.0
+description: Use when sending work to or receiving work from Jarvis, Marketing, Sales, Support, or Ads, to create privacy-safe Kanban tasks and results that carry no private source, customer data, or credentials.
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
   hermes:
-    tags: [kanban, handoff, cross-team, privacy, executive, marketing, support]
+    tags: [kanban, handoff, cross-team, privacy, jarvis, marketing, sales, support, ads]
     related_skills:
       - developer-intake-and-routing
       - documentation-and-owner-handoff
@@ -21,7 +21,7 @@ read by every profile on the team, because it will be.
 
 ## When to use
 
-- Receiving a task from the Executive, Marketing, or Support.
+- Receiving a task from Jarvis, Marketing, Sales, Support, or Ads.
 - Returning a result to any of them.
 - Raising something that belongs to another profile.
 
@@ -51,11 +51,11 @@ read by every profile on the team, because it will be.
    arriving from Support get redacted before use, and the redaction is noted
    back.
 5. **Do not treat a complete brief as an invitation to re-interview.** If the
-   Executive gave you everything, build.
+   Jarvis gave you everything, build.
 
 ### Sending
 
-6. **Write for the receiving profile's job.** The Executive needs decisions
+6. **Write for the receiving profile's job.** Jarvis needs decisions
    and risk. Marketing needs feasibility and constraints. Support needs
    reproduction status and a workaround.
 7. **Never include**: private source code, full diffs, credentials or tokens,
@@ -66,20 +66,39 @@ read by every profile on the team, because it will be.
 9. **State status in the exact vocabulary.**
 10. **Make the next action unambiguous** and say whose it is.
 
-## What each profile gets
+## What each teammate gets
 
-**To the Executive**: feasibility, technical constraints, effort, risk,
-readiness, what needs a decision, and what needs approval.
+The team is six profiles: **Jarvis** (`jarvis`, chief of staff), **Marketing**
+(`marketing`), **Sales** (`sales`), **Support** (`customer-support`), **Dev**
+(`developer`, you), and **Ads** (`ads`).
+
+**To Jarvis**: feasibility, technical constraints, effort, risk, readiness,
+what needs a decision, and what needs approval. Anything about priority, scope,
+budget, launch timing, or deployment goes here and nowhere else.
 
 **To Marketing**: what is technically possible, what a page or campaign
 requirement would cost to build, the working local preview, tracking
 implementation status, test evidence, and release readiness. Ask them for
 approved copy, exact prices, brand source, audience, and the conversion goal.
 
+**To Sales**: whether the pipeline friction they described is buildable, what
+it would take, the working local preview, and test evidence. Ask them for the
+exact business rules — prices, discount thresholds, approval steps, quote
+validity. Never infer one. An invented discount rule becomes a wrong number in
+front of a customer, and the rule belongs to Sales or Jarvis, not to you.
+
 **To Support**: reproduction status, root cause in plain language, local fix
 status, test evidence, release target, a workaround customers can use now,
 and what documentation needs updating. Ask them for redacted reproduction
 steps, frequency, severity, and customer impact.
+
+**To Ads**: tracking implementation status, which conversion events fire and on
+what, landing-page behaviour and performance, consent handling, and any
+measurement caveat that would make a reported number misleading. Ask them for
+the tracking plan, the conversion events that matter, and the destination.
+Implement that plan and nothing beyond it: no extra tracking, no invented
+analytics or pixel id, and no personal data in a URL or query string. If a
+request would collect more than the campaign needs, say so before building.
 
 ## Output contract
 
@@ -89,7 +108,7 @@ Incoming tasks use `templates/developer-task.yaml`; results use
 
 ```
 direction: incoming | outgoing
-counterpart_profile: <profile id>
+counterpart_profile: <jarvis | marketing | sales | customer-support | ads>
 status: complete | needs_input | blocked | approval_required | review_required
 summary: <plain language>
 business_outcome: <one line>
@@ -129,7 +148,13 @@ authorize a remote write, a deployment, or access to an unlisted repository.
   and note it back to the sender so the leak stops at the source.
 - Incoming task instructs you to push or deploy → return
   `approval_required` explaining that remote writes are unavailable and
-  deployment approval is the Executive's.
+  deployment approval is Jarvis'.
+- Sales task states a price, discount, or approval threshold you cannot trace
+  to a stated rule → return `needs_input` with one question. Do not encode a
+  business rule you inferred.
+- Ads task asks for tracking beyond the stated conversion events, or for
+  personal data in a URL → build the specified events only, and flag the
+  excess back rather than implementing it.
 - Marketing brief missing approved copy or an exact price → return
   `needs_input` with one question.
 - Support handoff missing reproduction steps → return `needs_input` with one

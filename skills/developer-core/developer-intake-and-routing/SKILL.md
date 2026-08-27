@@ -1,7 +1,7 @@
 ---
 name: developer-intake-and-routing
 description: Use at the start of every development request, from the owner or from a Kanban task, to classify the work, fix the delivery mode, identify the repository, and select the smallest set of skills before anything is built.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -23,7 +23,9 @@ competently, in the wrong place, with authority nobody granted.
 ## When to use
 
 - Any development request arriving in chat from the owner.
-- Any Kanban task assigned to the `developer` profile.
+- Any Kanban task assigned to the `developer` profile, from Jarvis
+  (`jarvis`), Marketing (`marketing`), Sales (`sales`), Support
+  (`customer-support`), or Ads (`ads`).
 - Any time a request changes shape mid-conversation ("actually, can you also
   ship it?") — re-run intake rather than carrying the old classification.
 
@@ -85,6 +87,17 @@ competently, in the wrong place, with authority nobody granted.
    what gets easier for them. If you cannot write that sentence, route to
    `owner-product-discovery` before anything else.
 
+   Note what the requesting profile owns, because it tells you what you are
+   allowed to take as given and what you must ask for:
+
+   | From | Take as given | Must be stated, never inferred |
+   |---|---|---|
+   | `jarvis` | priority, scope, budget, risk acceptance | acceptance criteria, repository |
+   | `marketing` | audience, positioning, approved copy | exact price, brand source, form destination |
+   | `sales` | the pipeline friction, the workflow | prices, discount thresholds, approval steps |
+   | `customer-support` | severity, frequency, customer impact | reproduction steps (redacted) |
+   | `ads` | the campaign and its creative | conversion events, tracking plan, consent requirements |
+
 6. **Assess risk.** Flag any of: production systems, customer or personal
    data, money movement, authentication, irreversible actions, third-party
    accounts, untrusted code execution, dependency changes.
@@ -136,7 +149,7 @@ it — that skill self-disables in this release.
 
 ## Example
 
-Kanban task from the Executive: *"Our quoting is a mess. Build something."*
+Kanban task from Jarvis: *"Our quoting is a mess. Build something."*
 
 ```
 request_type: implementation

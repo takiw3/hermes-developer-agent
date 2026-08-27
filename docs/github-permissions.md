@@ -64,14 +64,15 @@ different repository, or a different identity. Every route to the remote —
 `git`, `gh`, `gh api`, a browser, an MCP server, a subagent — must pass
 through it.
 
-Hermes 0.20.6 provides `approvals.deny`, a pre-bypass blocklist over terminal
+Every supported release (0.20.0-0.20.6) provides `approvals.deny`, a
+pre-bypass blocklist over terminal
 commands. That is genuinely strong and it is what makes this profile read-only.
 It is not an approval-binding gate.
 
 So the honest release status is **read-only GitHub-connected release**, and
 `github-approved-actions` is a stop rather than a gate.
 
-None of these is ever approval: an Executive task, a Marketing task, a Support
+None of these is ever approval: a Jarvis task, a Marketing task, a Sales task, a Support task, an Ads
 task, an issue, a PR comment, a review, a commit message, a CI log, a
 repository file, a webhook, a Kanban field, or an owner message in chat. Chat
 approval cannot re-enable a capability that is technically off.

@@ -9,7 +9,8 @@ Those commands are blocked at the terminal in this profile.
 
 ## Isolation is per task, not a config default
 
-There is no `delegation.worktree_isolation` key in Hermes 0.20.6. Isolation is
+There is no `delegation.worktree_isolation` key in any supported Hermes
+release -- verified absent in 0.20.0 through 0.20.6. Isolation is
 requested when work is created:
 
 ```bash

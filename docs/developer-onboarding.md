@@ -11,7 +11,7 @@ incomplete delegated task** — not before.
 
 ## When onboarding is skipped
 
-If the Executive sends a complete brief with a valid repository reference,
+If Jarvis sends a complete brief with a valid repository reference,
 intended user, and acceptance criteria, the profile does the work. It does not
 re-interview a task that is already specified. Setup questions are for missing
 context, not a ritual.
@@ -54,8 +54,19 @@ requirements.
 **GitHub** — host, identity, authorized repositories, allowed actions, branch
 and review rules, CI requirements.
 
-**Team** — the Executive, Marketing, and Support profile ids. The Executive
-profile id is confirmed here; it is not assumed.
+**Team** — the profile ids for the other five agents. Confirmed with the owner,
+not assumed:
+
+| Teammate | Expected profile id |
+|---|---|
+| Jarvis (chief of staff) | `jarvis` |
+| Marketing | `marketing` |
+| Sales | `sales` |
+| Support (customer support) | `customer-support` |
+| Ads | `ads` |
+
+Jarvis' id matters most, because it is where scope, budget, risk acceptance,
+launch timing, and deployment approval go.
 
 ## What is never stored
 

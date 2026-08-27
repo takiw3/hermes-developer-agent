@@ -12,7 +12,7 @@
 # `source` and `installed_at` are written by the installer on install and are
 # deliberately not authored here.
 name: developer
-version: 1.0.0
+version: 1.1.0
 description: >-
   Product and engineering specialist profile for business owners: product
   discovery, testable acceptance criteria, repository inspection, technical
@@ -24,9 +24,45 @@ description: >-
   isolated worktree and performs no remote GitHub write and no deployment.
 
 # hermes_requires is set to the earliest release actually tested, not the
-# earliest release that might work. 0.20.6 is the only release this
-# distribution has been installed and exercised against.
-hermes_requires: ">=0.20.6"
+# earliest release that might work.
+#
+# Supported range: 0.20.0 through 0.20.6 (0.20.5 plus the five releases before
+# it, and the 0.20.6 the distribution was authored against).
+#
+#   0.20.6  2026.8.27  5fc308a707
+#   0.20.5  2026.8.19  fcbd1076a9
+#   0.20.4  2026.8.18  7e05e9080b
+#   0.20.3  2026.8.16.2 7339f5f160
+#   0.20.2  2026.8.16  df4b65147d
+#   0.20.1  2026.8.13  720f0443a0
+#   0.20.0  2026.8.3   3c27eb6234
+#
+# Verified at each of those commits, by reading the tagged source rather than
+# only main:
+#   * DistributionManifest.from_dict accepts the same eight keys;
+#   * _reject_distribution_symlinks exists;
+#   * the path-aware `distribution_owned` allowlist exists, including the
+#     nested-path branch this manifest depends on for skills/developer-core --
+#     profile_distribution.py is byte-identical across the range apart from an
+#     atomic manifest-write fix added in 0.20.6;
+#   * config.yaml is preserved on update unless --force-config;
+#   * `--alias`, `--yes`, and `--force-config` exist on `profile install`;
+#   * `--assignee`, `--workspace`, and `--branch` exist on `kanban create`;
+#   * every config key this distribution sets exists;
+#   * tools/approval.py::_match_user_deny_rule enforces approvals.deny before
+#     the yolo bypass.
+#
+# And runtime-tested, not merely audited: tests/test_deny_rules.py was executed
+# against the extracted source of all seven releases. Each blocked the same 51
+# dangerous commands and allowed the same 22 read commands.
+#
+# Note for 0.20.0-0.20.5: write_manifest() used a non-atomic write_text() in
+# that range, so an install interrupted mid-write can leave distribution.yaml
+# truncated, which Hermes then reads as "not a distribution". 0.20.6 fixed this
+# with an atomic write. It does not affect a completed install, and this
+# manifest lists distribution.yaml in distribution_owned so the file is always
+# materialised -- but 0.20.6 remains the recommended release.
+hermes_requires: ">=0.20.0"
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 

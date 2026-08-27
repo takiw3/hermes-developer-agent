@@ -6,7 +6,8 @@
 # connection, or paid service. Configure a model for this profile the same way
 # you configured your main Hermes install: `hermes -p developer model`.
 #
-# Every key below was verified against the locally installed Hermes 0.20.6
+# Every key below was verified against every supported release, 0.20.0 through
+# 0.20.6, starting from the locally installed 0.20.6
 # (tag v2026.8.27, commit 5fc308a70719a83cccdbba4c0e39c23f5a8239d5) by reading
 # hermes_cli/config_defaults.py. No key is invented.
 #
@@ -198,7 +199,8 @@ delegation:
   subagent_auto_approve: false
 
 # NOT SET, deliberately: there is no `delegation.worktree_isolation` key in
-# Hermes 0.20.6. Worktree isolation is a per-task property, not a config
+# any supported Hermes release (verified absent in 0.20.0 through 0.20.6).
+# Worktree isolation is a per-task property, not a config
 # default -- it is requested when the work is created:
 #   hermes kanban create "<task>" --assignee developer \
 #     --workspace worktree --branch wt/<task-slug>

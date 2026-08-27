@@ -1,7 +1,7 @@
 ---
 name: documentation-and-owner-handoff
 description: Use at the end of every task to explain the result in business-owner language, covering what exists, how to run it, what was verified, what was not, the limitations, and the next decision.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -139,6 +139,6 @@ next_decision:
   effort: roughly a day, and it needs a mail provider decision
   confidence: medium
 add_to_kanban: >
-  Want me to add "email a quote from the app" to Kanban for the Executive to
+  Want me to add "email a quote from the app" to Kanban for Jarvis to
   prioritize, or leave it out until you have used this for a week?
 ```

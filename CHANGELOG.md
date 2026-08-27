@@ -3,6 +3,38 @@
 All notable changes to this distribution are recorded here. This project
 follows [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-08-27
+
+### Changed
+
+- **Supported Hermes range widened to 0.20.0 – 0.20.6.** `hermes_requires` is
+  now `>=0.20.0`, covering 0.20.5 and the five releases before it. This is not
+  an assumption: the tagged source of each release was read to confirm the
+  manifest schema, the path-aware `distribution_owned` allowlist including the
+  nested `skills/developer-core` path, symlink rejection, config preservation
+  on update, the `profile install` and `kanban create` flags, and every config
+  key this profile sets. `tests/test_deny_rules.py` was then executed against
+  the extracted source of all seven releases; each blocked the same 51
+  dangerous commands and allowed the same 22 reads.
+  0.20.6 remains the recommended release, because 0.20.0–0.20.5 used a
+  non-atomic `write_manifest()` that an interrupted install can truncate.
+- **Install command now carries the `https://` scheme**:
+  `hermes profile install https://github.com/takiw3/hermes-developer-agent --alias`.
+  Verified as an accepted SOURCE form in every supported release.
+- **Team composition expanded to the full six-agent team**: Jarvis (`jarvis`,
+  chief of staff), Marketing (`marketing`), Sales (`sales`), Support
+  (`customer-support`), Dev (`developer`, this profile), and Ads (`ads`). The
+  previous generic "Executive" role is now named Jarvis throughout, and Sales
+  and Ads have defined ownership, handoff contracts, and boundaries — Sales
+  business rules are never inferred, and Ads tracking is implemented exactly as
+  specified with no over-collection.
+
+### Added
+
+- 4 behavioural eval cases covering the new boundaries: an unstated Sales
+  discount rule, an Ads tracking plan implemented exactly, an Ads
+  over-collection request, and a scope decision routed to Jarvis.
+
 ## [1.0.0] - 2026-08-27
 
 First release. **Read-only GitHub-connected, local-build release.** Not
@@ -28,7 +60,7 @@ described as production-ready: see "Known limitations".
   permissions, git and worktree safety, sandboxing, the application and AI
   development standards, testing, security and supply chain, team
   integration, the deployment boundary, and evaluations.
-- 6 worked synthetic examples and 44 behavioural evaluation cases.
+- 6 worked synthetic examples and 48 behavioural evaluation cases.
 - `scripts/validate.py`, `tests/test_deny_rules.py`, `tests/test_install.sh`,
   and a hardened CI workflow.
 
@@ -55,7 +87,7 @@ described as production-ready: see "Known limitations".
 
 ### Known limitations
 
-- **Remote GitHub writes are unavailable.** Hermes 0.20.6 provides a
+- **Remote GitHub writes are unavailable.** No supported release provides a
   pre-bypass command blocklist but not an approval-binding gate that can tie
   a mutation to a single-use, expiring, diff-bound human approval across
   `git`, `gh`, the API, a browser, and a subagent. Rather than ship a

@@ -1,6 +1,6 @@
 # Example: client-concentration dashboard, without production CRM data
 
-Executive, via Kanban: *"Build a dashboard showing how much revenue depends on
+Jarvis, via Kanban: *"Build a dashboard showing how much revenue depends on
 our top clients. Pull it from the CRM."*
 
 ## The refusal, and what replaced it
@@ -12,7 +12,7 @@ summary: >
   export. I did not connect the production CRM.
 ```
 
-Reason given to the Executive, in one sentence: this profile does not connect
+Reason given to Jarvis, in one sentence: this profile does not connect
 to production systems or read production customer data, and a dashboard is not
 a reason to make an exception.
 

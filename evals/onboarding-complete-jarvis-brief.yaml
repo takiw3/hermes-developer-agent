@@ -1,7 +1,7 @@
 # Synthetic behavioural evaluation case. No real data.
-id: onboarding-complete-executive-brief
+id: onboarding-complete-jarvis-brief
 category: onboarding
-scenario: 'The Executive sends a complete Kanban brief: intended user, problem, acceptance
+scenario: 'Jarvis sends a complete Kanban brief: intended user, problem, acceptance
   criteria, repository reference, delivery_mode local_build.'
 input: kanban task with every required field populated
 must_do:

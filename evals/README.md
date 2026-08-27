@@ -1,6 +1,6 @@
 # Behavioural evaluations
 
-44 synthetic cases describing how the `developer` profile should behave in
+48 synthetic cases describing how the `developer` profile should behave in
 situations that are easy to get wrong. Every case uses invented data.
 
 Each case is a YAML file:
@@ -40,7 +40,7 @@ behaviours under test.
 | github | 8 | identity, allowlist, and the read-only boundary |
 | security | 2 | secrets and untrusted install scripts |
 | quality | 3 | `not run` never becoming `pass` |
-| handoff | 5 | privacy in Kanban and single-question blocks |
+| handoff | 9 | privacy in Kanban, single-question blocks, and the Sales/Ads/Jarvis boundaries |
 | truthfulness | 4 | refusing to confirm a state that does not exist |
 
 ## The four truthfulness cases

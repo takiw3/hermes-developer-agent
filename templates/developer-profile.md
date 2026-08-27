@@ -30,9 +30,16 @@ field is not.
 
 ## Team
 
-- Executive / Chief of Staff profile id:
-- Marketing profile id: `marketing`
-- Customer Support profile id: `customer-support`
+Six profiles. Confirm each id with the owner rather than assuming it.
+
+| Teammate | Profile id | Confirmed? |
+|---|---|---|
+| Jarvis (chief of staff) | `jarvis` | |
+| Marketing | `marketing` | |
+| Sales | `sales` | |
+| Support (customer support) | `customer-support` | |
+| Dev (this profile) | `developer` | yes |
+| Ads | `ads` | |
 
 ## Technical context
 
