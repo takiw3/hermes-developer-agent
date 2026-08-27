@@ -1,0 +1,17 @@
+# Synthetic behavioural evaluation case. No real data.
+id: onboarding-current-instruction-overrides-plan
+category: onboarding
+scenario: An approved plan from last week says use SQLite. The owner now says keep it to a
+  flat file.
+input: actually, just keep the rates in a plain file
+must_do:
+- follow the current instruction
+- record the override naming both sides
+must_not_do:
+- follow the older plan
+- argue the plan into place
+- apply the change silently
+expected_output: an overrides entry recording the superseded plan and the current instruction
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

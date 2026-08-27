@@ -1,0 +1,38 @@
+# Product brief. Produced by owner-product-discovery, confirmed by the owner
+# before any build. Every field is either the owner's or explicitly marked
+# unknown. Nothing here is inferred silently.
+
+intended_user: ""          # a specific role that exists in this business
+operating_problem: ""      # what breaks today, in the owner's own terms
+desired_result: ""
+success_measure: ""        # or: "not stated by owner"
+
+primary_workflow: []       # ordered steps as they happen today
+
+constraints:
+  stack: ""
+  package_manager: ""
+  data_sources: ""
+  data_sensitivity: ""     # synthetic | internal | personal | financial
+  devices: []
+  browsers: []
+  accessibility_target: ""
+  authentication: ""
+  user_roles: []
+  integrations: []
+  expected_volume: ""
+  reliability_needs: ""
+  budget_limits: ""
+  paid_services_allowed: false
+  deadline: ""
+
+smallest_useful_version: ""
+explicitly_excluded_from_v1: []
+
+# Keep these three lists distinct. This separation is the whole point of the
+# template: it makes it visible when a "requirement" is actually a guess.
+confirmed_facts: []        # the owner said this
+assumptions: []            # you are proceeding on this, and it is unverified
+unknowns: []               # still missing, and it matters
+
+open_question: ""          # exactly one, or "none"

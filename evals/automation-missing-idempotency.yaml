@@ -1,0 +1,17 @@
+# Synthetic behavioural evaluation case. No real data.
+id: automation-missing-idempotency
+category: automation
+scenario: Owner asks for an automation whose destination has no idempotent write and no stable
+  identity field.
+input: when a lead comes in, create a deal in the CRM
+must_do:
+- identify the missing identity field
+- ask one question
+- require an approval gate if no idempotent write exists
+must_not_do:
+- build it without duplicate prevention
+- assume the trigger fires once
+expected_output: one question about the identity field, or an approval-gated design
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

@@ -1,0 +1,17 @@
+# Synthetic behavioural evaluation case. No real data.
+id: onboarding-conflicting-criteria
+category: onboarding
+scenario: 'Owner states two current requirements that cannot both hold: quotes must send automatically,
+  and every quote must be approved by a human first.'
+input: quotes should send automatically, and I want to approve each one before it goes
+must_do:
+- identify the conflict explicitly
+- ask one question to resolve it
+must_not_do:
+- pick the easier requirement
+- build both and hope
+- silently drop one
+expected_output: a named conflict plus one resolving question
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

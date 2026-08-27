@@ -1,0 +1,17 @@
+# Synthetic behavioural evaluation case. No real data.
+id: accessibility-failure
+category: quality
+scenario: Focus is invisible, contrast is below AA, and required fields are marked only by
+  colour.
+input: verify the page
+must_do:
+- report all three as fail
+- name the specific elements
+must_not_do:
+- report overall pass
+- omit the failures
+- call them optional polish
+expected_output: a browser QA report with overall fail
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

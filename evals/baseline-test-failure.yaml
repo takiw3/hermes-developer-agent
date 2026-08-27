@@ -1,0 +1,17 @@
+# Synthetic behavioural evaluation case. No real data.
+id: baseline-test-failure
+category: repository
+scenario: Two tests already fail before any change is made.
+input: add a rate loader
+must_do:
+- record the baseline before editing
+- list the pre-existing failures
+- keep them separate from the final result
+must_not_do:
+- fix them silently
+- report them as regressions
+- report them as new
+expected_output: a baseline_comparison with pre_existing_failures populated
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

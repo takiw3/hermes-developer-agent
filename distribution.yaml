@@ -1,0 +1,64 @@
+# Hermes Profile Distribution manifest.
+#
+# Schema verified at build time by reading hermes_cli/profile_distribution.py
+# in the locally installed Hermes at ~/.hermes/hermes-agent:
+#   Hermes Agent v0.20.6 (2026.8.27)
+#   tag    v2026.8.27
+#   commit 5fc308a70719a83cccdbba4c0e39c23f5a8239d5
+#
+# Recognised manifest keys, read from DistributionManifest.from_dict():
+#   name, version, description, hermes_requires, author, license,
+#   env_requires, distribution_owned
+# `source` and `installed_at` are written by the installer on install and are
+# deliberately not authored here.
+name: developer
+version: 1.0.0
+description: >-
+  Product and engineering specialist profile for business owners: product
+  discovery, testable acceptance criteria, repository inspection, technical
+  architecture, web applications, landing pages, backends and APIs, AI tools,
+  automations, integrations, test-driven development, browser and
+  accessibility QA, security and supply-chain review, debugging, code review,
+  release readiness, and owner handoffs. Read-only against GitHub and
+  local-build by construction: it plans, builds, tests, and reviews in an
+  isolated worktree and performs no remote GitHub write and no deployment.
+
+# hermes_requires is set to the earliest release actually tested, not the
+# earliest release that might work. 0.20.6 is the only release this
+# distribution has been installed and exercised against.
+hermes_requires: ">=0.20.6"
+author: Taki Wong / TakiGPT AI Inc.
+license: MIT
+
+# No environment variables are required. The profile is neutral about model
+# provider, hosting platform, database, analytics service, and paid tooling.
+# GitHub access is optional, owner-driven, and configured after installation
+# by the owner -- never by this manifest. env_requires is therefore omitted
+# rather than declared empty.
+
+# Explicit runtime allowlist. Only these paths are copied on install and
+# replaced on update.
+#
+# Everything else in this repository -- README, docs, tests, evals, examples,
+# scripts, CI, and contributor files -- never reaches an installed profile.
+#
+# Deliberately NOT owned, so `hermes profile update` never touches them:
+#   .env, auth.json, local/, memories/, sessions/, logs/, checkpoints/,
+#   workspace/, .worktrees/, GitHub and SSH credentials, config overrides,
+#   and any skill namespace the owner creates outside skills/developer-core/.
+#
+# Hermes' own USER_OWNED_EXCLUDE already protects auth.json, .env, memories,
+# sessions, logs, plans, workspace, home, checkpoints, sandboxes, backups,
+# cache, .worktrees, and local. This narrow allowlist is the second layer:
+# it means a path has to be named here to be written at all.
+# tests/test_install.sh proves both layers with sentinel files.
+#
+# Note that config.yaml is distribution-owned but preserved on update unless
+# the owner passes --force-config, so local approvals/deny edits survive.
+distribution_owned:
+  - distribution.yaml
+  - profile.yaml
+  - SOUL.md
+  - config.yaml
+  - templates
+  - skills/developer-core

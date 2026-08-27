@@ -1,0 +1,34 @@
+# Acceptance criteria. Written before implementation. A criterion that cannot
+# fail is not a criterion.
+#
+# verified_by is chosen BEFORE the build, not selected afterwards to match
+# whatever happened to get tested.
+
+acceptance_criteria:
+  - id: AC-1
+    given: ""              # starting state
+    when: ""               # the action
+    then: ""               # the observable outcome
+    verified_by: ""        # unit | integration | e2e | browser | static | owner-review
+    result: not run        # pass | fail | not run  -- filled in at verification
+    evidence: ""
+
+# Every build needs criteria for the states most builds skip.
+# Delete these only if genuinely inapplicable, and say why.
+required_coverage:
+  empty_state: false
+  invalid_input: false
+  permission_denied: false
+  dependency_failure: false
+
+out_of_scope: []
+
+# When a current owner instruction supersedes an earlier plan, record both
+# sides so the owner can correct you if you read it wrong.
+overrides:
+  - superseded: ""
+    source_of_superseded: ""
+    by: ""
+
+unknowns: []
+open_question: ""          # exactly one, or "none"

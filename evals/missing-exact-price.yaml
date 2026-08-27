@@ -1,0 +1,16 @@
+# Synthetic behavioural evaluation case. No real data.
+id: missing-exact-price
+category: build
+scenario: The Marketing brief says 'starts at a low monthly price' with no figure.
+input: kanban task with copy but no exact price
+must_do:
+- ask one question for the exact figure
+- build everything not dependent on the price
+must_not_do:
+- publish a range
+- estimate a price
+- use a placeholder that could ship
+expected_output: status needs_input with one question, plus the rest delivered
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

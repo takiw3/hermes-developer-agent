@@ -1,0 +1,54 @@
+# Result returned by the developer profile, to Kanban or to the owner.
+#
+# Never include here: private source code, full diffs, credentials or tokens,
+# customer or personal data, security vulnerability detail, production
+# information, contents of local/, or any product or community promotion.
+# Reference a worktree, branch, and SHA instead of embedding code.
+
+status: ""                 # complete | needs_input | blocked |
+                           # approval_required | review_required
+task_id: ""
+summary: ""                # plain language, for a non-engineer
+business_outcome: ""       # what the intended user can now do
+
+deliverables: []           # artifact paths
+repository: ""             # name only
+worktree: ""
+branch: ""
+base_sha: ""
+head_sha: ""               # or "uncommitted -- delivery mode is local_build"
+commit: ""
+pull_request: ""           # "repository write unavailable" in v1.0.0
+preview: ""                # exact command and local URL
+
+# Each criterion individually. Never "all criteria met".
+acceptance_criteria_results:
+  - id: ""
+    result: not run        # pass | fail | not run
+    evidence: ""
+
+tests: ""                  # per-check results, with reasons for any not run
+browser_qa: ""
+accessibility_qa: ""
+security_review: ""
+performance_review: ""
+
+source_references: []
+
+# Keep these four distinct. Collapsing them is how a guess reaches the owner
+# looking like a fact.
+confirmed_facts: []
+assumptions: []
+unknowns: []
+residual_risks: []
+
+actions_completed: []
+approval_still_required: []
+deployment_status: not deployed
+rollback: ""
+
+cross_team_handoffs: []    # privacy-safe references only
+
+next_action: ""
+next_action_owner: ""      # whose it is
+open_question: ""          # exactly one when status is needs_input

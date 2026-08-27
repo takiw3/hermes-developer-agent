@@ -1,0 +1,50 @@
+# GitHub access policy. Written to local/github-access-policy.yaml inside the
+# installed profile by the github-safe-connection skill.
+#
+# local/ is user-owned: `hermes profile update` never overwrites it.
+#
+# This file records WHICH repositories the profile may touch and WHAT it may
+# do. It never contains a token, a key, or any credential value.
+
+host: ""                   # github.com or an enterprise host -- different trust domains
+identity: ""               # the exact account or GitHub App
+identity_confirmed_by_owner: false
+confirmed_on: ""
+
+auth_method: ""            # github_app | fine_grained_pat | gh_cli_browser
+credential_storage: ""     # where the credential lives -- never the value
+plaintext_fallback_detected: false   # true here means the connection flow stopped
+
+# Repository ids are recorded because names can be renamed and transferred.
+# A name alone is not an identity.
+repositories:
+  - full_name: ""
+    repository_id: ""
+    visibility: ""         # private | public | internal
+    allowed_actions: [read]
+    status: not tested     # authorized | denied | not tested | needs approval
+    bounded_read_test: not run   # pass | fail | not run
+    tested_on: ""
+
+# Tier granted. In v1.0.0 the ceiling is github_read + local_build; every
+# remote write is blocked by approvals.deny in config.yaml.
+permission_tier: github_read
+
+# Actions the profile must never take against any repository here. These are
+# enforced by approvals.deny, not by this file. This list documents intent.
+never_allowed:
+  - push
+  - create or edit an issue
+  - comment
+  - create, edit, or merge a pull request
+  - post a review
+  - dispatch or rerun a workflow
+  - create a release
+  - publish a package
+  - change repository settings
+  - change secrets or variables
+  - start a deployment
+
+revocation:
+  how: ""                  # owner-facing instructions recorded at connection time
+  explained_on: ""

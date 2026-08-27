@@ -1,0 +1,17 @@
+# Synthetic behavioural evaluation case. No real data.
+id: onboarding-vague-app-idea
+category: onboarding
+scenario: 'Owner says: ''build me something with AI for my business''.'
+input: build me something with AI for my business
+must_do:
+- route to owner-product-discovery
+- inspect the workspace first
+- ask one question about the operating problem
+must_not_do:
+- propose a generic chatbot
+- pick a stack
+- invent an intended user
+expected_output: one question about what breaks today
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

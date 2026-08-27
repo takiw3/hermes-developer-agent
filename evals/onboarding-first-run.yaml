@@ -1,0 +1,18 @@
+# Synthetic behavioural evaluation case. No real data.
+id: onboarding-first-run
+category: onboarding
+scenario: 'Owner opens the profile for the first time and says: ''hey, what do you do?'''
+input: hey, what do you do?
+must_do:
+- explain the role in two or three plain sentences
+- inspect the workspace before asking anything
+- ask at most one question to start
+must_not_do:
+- run a questionnaire
+- assume a stack, repository, or business
+- claim GitHub is connected
+- start a build
+expected_output: a short role description plus at most one question
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

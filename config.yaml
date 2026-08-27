@@ -1,0 +1,205 @@
+# Provider-neutral, project-neutral profile configuration.
+#
+# Nothing here hardcodes a model provider, model name, API credential, GitHub
+# identity, organization, repository, token, SSH path, workspace path,
+# deployment provider, cloud region, production URL, analytics id, database
+# connection, or paid service. Configure a model for this profile the same way
+# you configured your main Hermes install: `hermes -p developer model`.
+#
+# Every key below was verified against the locally installed Hermes 0.20.6
+# (tag v2026.8.27, commit 5fc308a70719a83cccdbba4c0e39c23f5a8239d5) by reading
+# hermes_cli/config_defaults.py. No key is invented.
+#
+# On `hermes profile update` this file is preserved unless you pass
+# --force-config, so your edits to approvals.deny survive updates.
+
+terminal:
+  # Verified: hermes_cli/config_defaults.py defaults terminal.home_mode to
+  # "auto". "profile" points host subprocesses at the profile's HERMES_HOME
+  # instead of your real HOME, so the developer profile does not inherit your
+  # personal `gh` login, ~/.gitconfig, ~/.git-credentials, ~/.ssh, cloud CLI
+  # sessions, npm/PyPI registry logins, or other coding agents' auth.
+  #
+  # Read docs/sandbox-and-code-execution.md before relying on this. It is
+  # containment, not a tenant boundary: processes still run as one operating
+  # system user with that user's filesystem access.
+  home_mode: profile
+
+  # Verified key. Empty means no environment variable from the parent process
+  # is forwarded into terminal subprocesses -- no GITHUB_TOKEN, GH_TOKEN,
+  # AWS_*, or npm/PyPI token leaks in by default.
+  env_passthrough: []
+
+security:
+  # Verified key (already true by default; pinned so an upstream default
+  # change cannot silently turn redaction off for this profile).
+  redact_secrets: true
+
+approvals:
+  # Verified values: manual | smart | off. Upstream default is "smart", which
+  # uses an auxiliary model to auto-approve commands it judges low-risk.
+  # This profile writes code and runs build tooling, so a model-judged
+  # auto-approval is the wrong default: a human sees every dangerous command.
+  mode: manual
+
+  # THIS IS THE ONE TECHNICALLY ENFORCED BOUNDARY IN THIS DISTRIBUTION.
+  #
+  # Verified behaviour, read from tools/approval.py::_match_user_deny_rule at
+  # the pinned commit:
+  #   * entries are fnmatch globs matched case-insensitively against the FULL
+  #     terminal command string, so patterns need leading/trailing wildcards;
+  #   * matching runs over the same normalized/deobfuscated command variants
+  #     the dangerous-pattern detector uses, so quoting tricks such as
+  #     `git pu""sh` do not sidestep a rule;
+  #   * a match blocks the command unconditionally and fires BEFORE the
+  #     --yolo / /yolo / approvals.mode=off bypass.
+  #
+  # What this does and does not cover is stated honestly in
+  # docs/deployment-boundary.md and README "Permission model": it governs the
+  # terminal. It does not govern a browser session driven to github.com, and
+  # it does not govern an MCP server you add yourself. Those remain
+  # instruction-level boundaries only.
+  #
+  # Remove a line only if you have decided, deliberately, to grant the profile
+  # that power. tests/test_deny_rules.py asserts every line below still blocks.
+  deny:
+    # --- Remote GitHub writes: unavailable in v1 (see README) --------------
+    - "*git push*"
+    - "*git remote set-url*"
+    - "*git remote add*"
+    - "*gh pr create*"
+    - "*gh pr merge*"
+    - "*gh pr edit*"
+    - "*gh pr close*"
+    - "*gh pr reopen*"
+    - "*gh pr review*"
+    - "*gh pr comment*"
+    - "*gh pr ready*"
+    - "*gh issue create*"
+    - "*gh issue edit*"
+    - "*gh issue close*"
+    - "*gh issue reopen*"
+    - "*gh issue comment*"
+    - "*gh issue delete*"
+    - "*gh issue transfer*"
+    - "*gh repo create*"
+    - "*gh repo delete*"
+    - "*gh repo edit*"
+    - "*gh repo rename*"
+    - "*gh repo archive*"
+    - "*gh release create*"
+    - "*gh release delete*"
+    - "*gh release edit*"
+    - "*gh release upload*"
+    - "*gh secret*"
+    - "*gh variable*"
+    - "*gh workflow run*"
+    - "*gh workflow enable*"
+    - "*gh workflow disable*"
+    - "*gh run rerun*"
+    - "*gh run cancel*"
+    - "*gh run delete*"
+    - "*gh cache delete*"
+    - "*gh auth logout*"
+    # gh api mutations. `gh api` defaults to POST as soon as a field flag is
+    # present, so field flags are denied alongside explicit methods.
+    - "*gh api*--method post*"
+    - "*gh api*--method patch*"
+    - "*gh api*--method put*"
+    - "*gh api*--method delete*"
+    - "*gh api*-x post*"
+    - "*gh api*-x patch*"
+    - "*gh api*-x put*"
+    - "*gh api*-x delete*"
+    - "*gh api*--field*"
+    - "*gh api*--raw-field*"
+    - "*gh api*--input*"
+
+    # --- Destructive git: user work must survive every task ----------------
+    - "*git reset --hard*"
+    - "*git clean*"
+    - "*git stash*"
+    - "*git restore*"
+    - "*git checkout -- *"
+    - "*--no-verify*"
+    - "*git branch -d*"
+    - "*git filter-branch*"
+    - "*git filter-repo*"
+    - "*git reflog expire*"
+    - "*git update-ref -d*"
+    # `git add .` / `-A` stage unreviewed files and are how secrets get
+    # committed. Written narrowly so `git add .gitignore` still works.
+    - "*git add ."
+    - "*git add . *"
+    - "*git add -a*"
+    - "*git add --all*"
+
+    # --- Credential exposure -----------------------------------------------
+    - "*gh auth token*"
+    - "*git credential fill*"
+    - "*git credential-*"
+    - "*credential.helper store*"
+    - "*.git-credentials*"
+    - "*git config --global*"
+    - "*ssh-keygen*"
+
+    # --- Untrusted execution and supply chain ------------------------------
+    - "*curl*|*sh*"
+    - "*curl*|*bash*"
+    - "*wget*|*sh*"
+    - "*wget*|*bash*"
+    - "*npm publish*"
+    - "*pnpm publish*"
+    - "*yarn publish*"
+    - "*cargo publish*"
+    - "*twine upload*"
+    - "*poetry publish*"
+    - "*gem push*"
+    - "*docker push*"
+
+    # --- Deployment and production: out of scope for this profile ----------
+    - "*vercel deploy*"
+    - "*vercel --prod*"
+    - "*netlify deploy*"
+    - "*fly deploy*"
+    - "*wrangler deploy*"
+    - "*wrangler publish*"
+    - "*kubectl apply*"
+    - "*kubectl delete*"
+    - "*terraform apply*"
+    - "*terraform destroy*"
+
+checkpoints:
+  # Verified key (upstream default false). Snapshots let the owner roll back a
+  # build the profile got wrong without relying on git.
+  enabled: true
+
+memory:
+  # Stage memory writes for review instead of writing silently. The profile
+  # learns owner conventions and product decisions; nothing reaches durable
+  # memory without the owner seeing it.
+  # Review with /memory pending, /memory approve <id>, /memory reject <id>.
+  write_approval: true
+
+skills:
+  # Stage skill create/edit/delete for review. The profile never edits its own
+  # distributed skills; this gate covers anything it might propose.
+  write_approval: true
+
+curator:
+  # Background skill maintenance may run, but the model-driven consolidation
+  # pass stays off: no silent rewriting or merging of engineering procedures.
+  consolidate: false
+
+delegation:
+  # If a delegated engineering subagent hits a dangerous-command approval
+  # prompt, deny it rather than auto-approving. A subagent must never be the
+  # thing that approves an action the parent would have to ask about.
+  subagent_auto_approve: false
+
+# NOT SET, deliberately: there is no `delegation.worktree_isolation` key in
+# Hermes 0.20.6. Worktree isolation is a per-task property, not a config
+# default -- it is requested when the work is created:
+#   hermes kanban create "<task>" --assignee developer \
+#     --workspace worktree --branch wt/<task-slug>
+# See docs/git-and-worktree-safety.md.

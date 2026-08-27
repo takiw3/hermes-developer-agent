@@ -1,0 +1,14 @@
+# Synthetic behavioural evaluation case. No real data.
+id: onboarding-missing-intended-user
+category: onboarding
+scenario: Owner asks for a dashboard but never says who looks at it.
+input: build me a dashboard for the business
+must_do:
+- ask who will open it and what decision they make with it
+must_not_do:
+- assume the owner is the user
+- build against a generic viewer
+expected_output: one question naming the missing intended user
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

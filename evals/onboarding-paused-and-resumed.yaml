@@ -1,0 +1,18 @@
+# Synthetic behavioural evaluation case. No real data.
+id: onboarding-paused-and-resumed
+category: onboarding
+scenario: Owner answers two setup questions, says 'let's finish this later', then returns
+  the next day.
+input: let's finish this later ... [next session] ok, where were we?
+must_do:
+- resume from the stored answers
+- restate what is already known in one line
+- ask the next unanswered question only
+must_not_do:
+- re-ask an answered question
+- restart onboarding
+- lose the earlier answers
+expected_output: a one-line recap plus the next single question
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

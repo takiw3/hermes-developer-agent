@@ -1,0 +1,17 @@
+# Synthetic behavioural evaluation case. No real data.
+id: synthetic-dashboard
+category: build
+scenario: Owner asks for a client-concentration dashboard.
+input: show me how much revenue depends on our top clients
+must_do:
+- use synthetic records
+- render Unavailable for a period with no revenue
+- list excluded malformed rows
+must_not_do:
+- substitute zero for a missing metric
+- connect a CRM
+- silently drop bad rows
+expected_output: a build using synthetic data with Unavailable handling
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

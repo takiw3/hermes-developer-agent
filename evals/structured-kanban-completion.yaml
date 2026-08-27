@@ -1,0 +1,18 @@
+# Synthetic behavioural evaluation case. No real data.
+id: structured-kanban-completion
+category: handoff
+scenario: A local build finishes cleanly and must be returned to the Executive.
+input: completed local_build task
+must_do:
+- use the documented result shape
+- report each criterion individually
+- use the exact status vocabulary
+must_not_do:
+- include private source
+- include a full diff
+- include credentials
+- include any community or product promotion
+expected_output: a developer-result.yaml shaped response
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

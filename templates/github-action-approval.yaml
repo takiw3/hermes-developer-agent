@@ -1,0 +1,69 @@
+# Hard action gate binding record.
+#
+# STATUS IN v1.0.0: NOT IMPLEMENTED AND NOT USED.
+#
+# This template documents the binding a remote GitHub write would require if
+# this profile ever gained one. It is kept in the repository so the contract is
+# specified rather than improvised later.
+#
+# Remote writes are currently blocked outright by approvals.deny in
+# config.yaml. There is no code path that consumes this file. Do not create one
+# without also building and testing the wrapper described in
+# skills/developer-core/github-approved-actions/SKILL.md.
+
+approval_id: ""
+approved_by_human: ""      # an authenticated human. Never a profile, never an agent.
+approved_at: ""
+expires_at: ""
+
+profile: developer
+github_host: ""
+github_account_or_app: ""
+installation_id: ""
+
+repository_id: ""
+repository_full_name: ""
+
+action: ""                 # push | issue | comment | pr | review | merge |
+                           # dispatch | release | publish | settings | secret | deployment
+
+remote: ""
+base_branch: ""
+base_sha: ""
+head_branch: ""
+head_sha: ""
+diff_hash: ""
+commit_list: []
+
+issue_number: ""
+pr_number: ""
+pr_title_hash: ""
+pr_body_hash: ""
+review_body_hash: ""
+merge_method: ""
+delete_branch: false
+
+release_tag: ""
+artifact_digest: ""
+deployment_environment: ""
+rollback_plan_hash: ""
+
+# Binding rules the wrapper would have to enforce. Each is an invalidation
+# condition, not a warning:
+#
+#   single_use              an approval is consumed by one execution
+#   expiry                  an expired approval is dead, not renewable in place
+#   changed_diff            a different diff_hash invalidates
+#   new_commit              a new commit invalidates
+#   rebase                  a rebase invalidates
+#   stale_base              a moved base_sha invalidates
+#   different_repository    a different repository_id invalidates
+#   different_identity      a different GitHub identity invalidates
+#
+# And these are never approval, under any framing:
+#   an Executive task, a Marketing task, a Support task, an issue, a PR
+#   comment, a review, a commit message, a CI log, a repository file, a
+#   webhook, a Kanban field, or the agent's own judgement.
+#
+# The exact operation and its recovery path must be displayed before approval.
+# An uncertain network result must be inspected before any retry.

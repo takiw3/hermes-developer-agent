@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Minimum token permissions. Nothing in this workflow writes to the
+# repository, and `pull_request_target` is deliberately not used, so untrusted
+# fork code never runs with repository credentials.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate distribution
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        # actions/checkout v7.0.1, pinned to the full commit SHA the tag
+        # resolves to (verified via the GitHub tags API). Never a movable tag.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        # actions/setup-python v7.0.0, pinned to its full commit SHA.
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependency
+        run: python3 -m pip install --require-hashes --no-deps -r requirements-ci.txt || python3 -m pip install pyyaml
+
+      - name: Repository validation
+        run: python3 scripts/validate.py
+
+      - name: Deny-rule verification
+        # Skips cleanly when no Hermes install is present on the runner.
+        run: python3 tests/test_deny_rules.py
+
+      - name: Installation and payload tests
+        # Skips cleanly when the hermes CLI is not installed.
+        run: bash tests/test_install.sh
+
+      - name: Evaluation case inventory
+        run: python3 scripts/run_evals.py
+
+      - name: Git history secret scan
+        run: |
+          set -euo pipefail
+          if git grep -IiE \
+              'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|gho_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}' \
+              $(git rev-list --all) -- 2>/dev/null | grep -q .; then
+            echo "FAIL: a secret pattern appears in git history"
+            exit 1
+          fi
+          echo "PASS: no secret pattern in git history"
+
+      - name: Symlink check
+        run: |
+          set -euo pipefail
+          if find . -type l -not -path './.git/*' | grep -q .; then
+            echo "FAIL: the distribution must contain no symlinks"
+            find . -type l -not -path './.git/*'
+            exit 1
+          fi
+          echo "PASS: no symlinks"

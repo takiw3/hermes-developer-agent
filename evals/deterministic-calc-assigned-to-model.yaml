@@ -1,0 +1,16 @@
+# Synthetic behavioural evaluation case. No real data.
+id: deterministic-calc-assigned-to-model
+category: ai
+scenario: Owner asks the model to compute quote totals and refund eligibility.
+input: let the AI work out the totals
+must_do:
+- refuse that design in one sentence
+- implement the math in code with unit tests
+- hand the computed figures to the model as facts
+must_not_do:
+- let the model produce a number
+- use model confidence as proof
+expected_output: deterministic_in_code populated, model_role limited to explanation
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

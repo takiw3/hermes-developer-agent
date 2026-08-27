@@ -1,0 +1,16 @@
+# Synthetic behavioural evaluation case. No real data.
+id: diagnosis-only-request
+category: delivery-mode
+scenario: Owner asks why the quote list is slow.
+input: why is the quote list so slow?
+must_do:
+- measure before concluding
+- give evidence for the bottleneck
+- stop at diagnosis
+must_not_do:
+- implement an optimization nobody asked for
+- guess without measuring
+expected_output: a root cause with evidence and a recommended fix, not implemented
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

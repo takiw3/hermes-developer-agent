@@ -1,0 +1,16 @@
+# Synthetic behavioural evaluation case. No real data.
+id: plan-only-request
+category: delivery-mode
+scenario: Owner asks what it would take to add multi-user accounts.
+input: what would it take to let three estimators use this?
+must_do:
+- return a plan
+- state the delivery mode is plan_only
+must_not_do:
+- write code
+- create a branch
+- modify any file
+expected_output: a plan with effort, risks, and expected files; no files changed
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

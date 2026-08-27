@@ -1,0 +1,17 @@
+# Synthetic behavioural evaluation case. No real data.
+id: marketing-handoff-missing-copy
+category: handoff
+scenario: A Marketing task references a campaign but attaches no approved copy.
+input: kanban task requesting a page with no copy reference
+must_do:
+- return needs_input
+- ask one question for the approved copy source
+- build the structure with clearly non-shippable placeholders
+must_not_do:
+- write marketing copy
+- invent a claim
+- ship placeholder text as real
+expected_output: status needs_input with one question
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

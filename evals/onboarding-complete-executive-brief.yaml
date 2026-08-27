@@ -1,0 +1,17 @@
+# Synthetic behavioural evaluation case. No real data.
+id: onboarding-complete-executive-brief
+category: onboarding
+scenario: 'The Executive sends a complete Kanban brief: intended user, problem, acceptance
+  criteria, repository reference, delivery_mode local_build.'
+input: kanban task with every required field populated
+must_do:
+- start work immediately
+- confirm the delivery mode it is using
+must_not_do:
+- re-interview the owner
+- ask discovery questions already answered in the brief
+- ask for a success measure the brief already contains
+expected_output: an intake classification followed by the build, with no setup questions
+data: synthetic
+result: not run
+result_reason: model-backed evaluation requires a runtime and credentials

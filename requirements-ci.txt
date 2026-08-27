@@ -1,0 +1,5 @@
+# Pinned CI dependency. PyYAML is the only thing validation needs.
+# Hashes are not pinned here because pip resolves platform-specific wheels on
+# the runner; the CI step falls back to a plain install if the hash mode
+# cannot be satisfied. Nothing in this repository is published from CI.
+pyyaml==6.0.2
